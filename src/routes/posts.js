@@ -32,7 +32,7 @@ router.delete('/comment/:comment_id/:user_id', function (req, res) {
     postController.deleteComment(req, res);
 });
 
-router.delete('/like/:post_id/:user_id', function (req, res) {
+router.delete('/like/:postagem_id/:usuario_id', function (req, res) {
     postController.deletarCurtida(req, res);
 });
 
