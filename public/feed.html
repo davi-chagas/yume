@@ -82,14 +82,14 @@
 </html>
 
 <script>
-  var nomeUsuario = sessionStorage.NAME_USER;
-  var user_id = sessionStorage.ID_USUARIO;
+  var nomeUsuario = sessionStorage.NOME_USUARIO || sessionStorage.NAME_USER;
+  var user_id = sessionStorage.ID_USUARIO || sessionStorage.USER_ID || sessionStorage.ID_USUARIO;
   var avatarPadrao = "assets/imgs/null.jpeg";
 
   document.getElementById("b_usuario").textContent = nomeUsuario;
 
   function atualizarFeed() {
-    fetch(`/posts?user_id=${user_id}`)
+    fetch(`/posts?usuario_id=${user_id}`)
       .then(function (resposta) {
         console.log("Resposta dos posts:", resposta);
 
@@ -121,14 +121,14 @@
 
             return resposta.json();
           })
-            .then(function (comentarios) {
+          .then(function (comentarios) {
               console.log("Comentários recebidos:", comentarios);
               var comentariosAdaptados = comentarios.map(function (c) {
                 return {
                   post_id: c.postagem_id,
                   content: c.conteudo,
                   username: c.username,
-                  img_url: c.img_url || c.url_imagem || c.user_img_url
+                  img_url: c.url_imagem || c.user_img_url || c.url_imagem
                 };
               });
 
@@ -165,7 +165,7 @@
     divUsuario.className = "post-user";
 
     var imgUsuario = document.createElement("img");
-    var foto = post.user_img_url;
+    var foto = post.user_img_url || post.url_imagem || post.img_url;
 
     if ((!foto || foto === "null" || foto === "undefined") && sessionStorage.IMG_USER) {
       foto = sessionStorage.IMG_USER;
@@ -185,7 +185,7 @@
 
     var spanUsername = document.createElement("span");
     spanUsername.className = "post-username";
-    spanUsername.textContent = (post.username);
+    spanUsername.textContent = (post.username || post.nome_usuario || '');
 
     divUsuario.appendChild(imgUsuario);
     divUsuario.appendChild(spanUsername);
@@ -199,19 +199,19 @@
 
     var pTitulo = document.createElement("h3");
     pTitulo.className = "post-title";
-    pTitulo.textContent = post.title || "";
+    pTitulo.textContent = post.titulo || post.title || "";
 
     var pDescricao = document.createElement("p");
     pDescricao.className = "post-description";
-    pDescricao.textContent = post.description || "";
+    pDescricao.textContent = post.descricao || post.description || "";
 
     var divImagens = document.createElement("div");
     divImagens.className = "post-images";
 
-    if (post.img_url && post.img_url !== "null" && post.img_url !== "undefined") {
+    if ((post.img_url || post.url_imagem) && (post.img_url || post.url_imagem) !== "null" && (post.img_url || post.url_imagem) !== "undefined") {
       var imgPost = document.createElement("img");
 
-      imgPost.src = post.img_url;
+      imgPost.src = post.img_url || post.url_imagem;
       imgPost.alt = "Imagem da publicação";
 
       imgPost.onerror = function () {
@@ -241,11 +241,7 @@
 
     var imgLike = document.createElement("img");
 
-    var usuarioCurtiu =
-      post.has_like == 1 ||
-      post.has_like === true ||
-      post.has_like == 1 ||
-      post.has_like === true
+    var usuarioCurtiu = post.has_like == 1 || post.has_like === true;
 
     imgLike.src = usuarioCurtiu
       ? "assets/imgs/has_like.svg"
@@ -255,7 +251,7 @@
 
     var pLikes = document.createElement("span");
     pLikes.className = "like-count";
-    pLikes.textContent = post.COUNT_LIKE || 0;
+    pLikes.textContent = post.COUNT_LIKE || post.quantidade_curtidas || 0;
 
     btnCurtir.appendChild(imgLike);
 
@@ -279,7 +275,7 @@
 
     var pComentarios = document.createElement("span");
     pComentarios.className = "comment-count";
-    pComentarios.textContent = post.COUNT_COMMENT || 0;
+    pComentarios.textContent = post.COUNT_COMMENT || post.quantidade_comentarios || 0;
 
     btnComentar.appendChild(imgComentario);
 
@@ -302,7 +298,7 @@
     var comentariosPost = [];
 
     for (var i = 0; i < comentarios.length; i++) {
-      if (Number(comentarios[i].post_id) === Number(post.post_id)) {
+      if (Number(comentarios[i].post_id) === Number(post.post_id || post.postagem_id)) {
         comentariosPost.push(comentarios[i]);
       }
     }
@@ -427,8 +423,8 @@
     var metodo = usuarioCurtiu ? "DELETE" : "POST";
 
     var dados = {
-      user_id: user_id,
-      post_id: post.post_id
+      usuario_id: user_id,
+      postagem_id: post.post_id
     };
 
     fetch(url, {
@@ -461,9 +457,9 @@
 
   function enviarComentario(post_id, content, listaComentarios, pComentarios, inputComentario) {
     var dados = {
-      user_id: user_id,
-      post_id: post_id,
-      content: content
+      usuario_id: user_id,
+      postagem_id: post_id,
+      conteudo: content
     };
 
     fetch("/posts/comment", {

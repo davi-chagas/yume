@@ -155,11 +155,11 @@
 
 <script>
 
-    document.getElementById('b_usuario').textContent = sessionStorage.NAME_USER;
+    document.getElementById('b_usuario').textContent = sessionStorage.NOME_USUARIO || sessionStorage.NAME_USER;
     function updateObsessions() {
         var user_id = sessionStorage.ID_USUARIO;
 
-        fetch(`/obsessions/${user_id}`)
+        fetch(`/obsessoes/${user_id}`)
             .then(function (resposta) {
 
                 console.log("resposta: ", resposta);
@@ -178,11 +178,9 @@
                 }
 
                 var obsession = obsessions[0];
-
-                // backend retorna campos em português; aceitar inglês como fallback
-                ipt_favorite_anime.value = obsession.anime_favorito || obsession.favorite_anime || '';
-                ipt_watching_now.value = obsession.assistindo_agora || obsession.watching_now || '';
-                ipt_favorite_character.value = obsession.personagem_favorito || obsession.favorite_character || '';
+                ipt_favorite_anime.value = obsession.anime_favorito || '';
+                ipt_watching_now.value = obsession.assistindo_agora || '';
+                ipt_favorite_character.value = obsession.personagem_favorito || '';
 
             })
             .catch(function (erro) {
@@ -198,33 +196,33 @@
 
         var user_id = sessionStorage.ID_USUARIO;
 
-        var favorite_anime = ipt_favorite_anime.value;
-        var watching_now = ipt_watching_now.value;
-        var favorite_character = ipt_favorite_character.value;
+        var anime_favorito = ipt_favorite_anime.value;
+        var assistindo_agora = ipt_watching_now.value;
+        var personagem_favorito = ipt_favorite_character.value;
 
         var formData = new FormData();
 
-        formData.append('favorite_anime', favorite_anime);
-        formData.append('watching_now', watching_now);
-        formData.append('favorite_character', favorite_character);
+        formData.append('anime_favorito', anime_favorito);
+        formData.append('assistindo_agora', assistindo_agora);
+        formData.append('personagem_favorito', personagem_favorito);
 
         var img_favorite_anime = ipt_img_favorite_anime.files[0];
         var img_watching_now = ipt_img_watching_now.files[0];
         var img_favorite_character = ipt_img_favorite_character.files[0];
 
         if (img_favorite_anime) {
-            formData.append('img_favorite_anime', img_favorite_anime);
+            formData.append('url_imagem_anime_favorito', img_favorite_anime);
         }
 
         if (img_watching_now) {
-            formData.append('img_watching_now', img_watching_now);
+            formData.append('url_imagem_assistindo_agora', img_watching_now);
         }
 
         if (img_favorite_character) {
-            formData.append('img_favorite_character', img_favorite_character);
+            formData.append('url_imagem_personagem_favorito', img_favorite_character);
         }
 
-        fetch(`/obsessions/${user_id}`, {
+        fetch(`/obsessoes/${user_id}`, {
             method: 'PUT',
             body: formData
         })

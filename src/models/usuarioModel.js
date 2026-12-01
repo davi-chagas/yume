@@ -22,14 +22,14 @@ function cadastrar(nome, username, email, senha) {
     return database.executar(instrucaoSql);
 }
 
-function update(nome, username, url_imagem, email, user_id) {
+function update(nome, username, url_imagem, email, usuario_id) {
     var instrucaoSql = `
         UPDATE usuario
         SET nome = '${nome}',
             username = '${username}',
             url_imagem = ${url_imagem ? "'" + url_imagem + "'" : 'NULL'},
             email = '${email}'
-        WHERE id = ${user_id}
+        WHERE id = ${usuario_id}
     `;
     console.log("Executando a instrução SQL: \n" + instrucaoSql);
     return database.executar(instrucaoSql);

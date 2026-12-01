@@ -96,7 +96,7 @@
 
             <div class="graficos">
                 <div class="chart-container">
-                    <h3>Variação de comentários e curtidas no ano</h3>
+                    <h3>Variação de comentários e curtidas durante o ano atual</h3>
                     <canvas id="engagement"></canvas>
                 </div>
                 <div class="chart-container pie-container">
@@ -134,7 +134,7 @@
 </html>
 <script>
     var user_id = sessionStorage.ID_USUARIO;
-    b_usuario.innerHTML = sessionStorage.NAME_USER;
+    b_usuario.innerHTML = sessionStorage.NOME_USUARIO || sessionStorage.NAME_USER;
 
     const engagement = document.getElementById('engagement');
     var graficoEngagement = null;
@@ -143,7 +143,7 @@
 
     var pieChart = null;
     function carregarProporcao() {
-        fetch(`/dashboard/proportion?user_id=${user_id}`)
+        fetch(`/dashboard/proporcao?usuario_id=${user_id}`)
             .then(function (res) {
                 if (!res.ok) throw new Error('Erro ao buscar proporção');
                 return res.json();
@@ -207,11 +207,11 @@
 
     function carregarGrafico() {
         Promise.all([
-            fetch(`/dashboard/likes?user_id=${user_id}`).then(function (resposta) {
+            fetch(`/dashboard/curtidas?usuario_id=${user_id}`).then(function (resposta) {
                 if (!resposta.ok) throw new Error("Erro ao buscar curtidas por mês.");
                 return resposta.json();
             }),
-            fetch(`/dashboard/comments?user_id=${user_id}`).then(function (resposta) {
+            fetch(`/dashboard/comentarios?usuario_id=${user_id}`).then(function (resposta) {
                 if (!resposta.ok) throw new Error("Erro ao buscar comentários por mês.");
                 return resposta.json();
             })
@@ -245,7 +245,7 @@
     }
     function carregarEngagement() {
 
-        fetch(`/dashboard/engagement?user_id=${user_id}`)
+        fetch(`/dashboard/engajamento?usuario_id=${user_id}`)
             .then(function (resposta) {
 
                 if (resposta.ok) {
@@ -271,7 +271,7 @@
 
     function carregarCountPosts() {
 
-        fetch(`/dashboard/count-posts?user_id=${user_id}`)
+        fetch(`/dashboard/contagem-posts?usuario_id=${user_id}`)
             .then(function (resposta) {
 
                 if (resposta.ok) {
@@ -296,7 +296,7 @@
 
     function carregarBiggerEngagement() {
 
-        fetch(`/dashboard/bigger-engagement?user_id=${user_id}`)
+        fetch(`/dashboard/postagem-mais-engajada?usuario_id=${user_id}`)
             .then(function (resposta) {
 
                 if (resposta.ok) {
@@ -332,7 +332,7 @@
     }
 
     function carregarPosts() {
-        fetch(`/dashboard/?user_id=${user_id}`)
+        fetch(`/dashboard/?usuario_id=${user_id}`)
             .then(function (resposta) {
                 if (resposta.ok) {
                     return resposta.json();
@@ -356,14 +356,14 @@
 
                         tabela.innerHTML += `
                         <tr>
-                          <td>${post.title || post.titulo}</td>
+                        <td>${post.titulo || post.title}</td>
                         <td>${post.QTD_LIKE}</td>
                             <td>${post.QTD_COMMENTS}</td>
                             <td class="format-hora-tabela">
                             ${data} <span>${hora}</span>
                               </td>
                         <td>
-                        <button class="btn-remover" onclick="removerPost(${post.post_id})">Remover</button>
+                        <button class="btn-remover" onclick="removerPost(${post.postagem_id || post.post_id})">Remover</button>
                         </td>
                         </tr>
                     `;
@@ -386,7 +386,7 @@
             return;
         }
 
-        fetch(`/dashboard/${post_id}?user_id=${user_id}`, {
+        fetch(`/dashboard/${post_id}?usuario_id=${user_id}`, {
             method: "DELETE"
         })
             .then(function (resposta) {

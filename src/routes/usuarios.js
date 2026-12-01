@@ -13,7 +13,7 @@ router.post("/autenticar", function (req, res) {
     usuarioController.autenticar(req, res);
 });
 
-router.put('/:user_id', upload.single('imagem'), function (req, res){
+router.put('/:usuario_id', upload.single('imagem'), function (req, res){
     usuarioController.atualizarUsuario(req, res);
 })
 

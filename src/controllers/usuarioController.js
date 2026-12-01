@@ -2,7 +2,7 @@ var usuarioModel = require("../models/usuarioModel");
 
 function autenticar(req, res) {
     var email = req.body.emailServer;
-    var senha = req.body.passwordServer || req.body.senhaServer;
+    var senha = req.body.senhaServer;
 
     if (email == undefined) {
         res.status(400).send("Seu email está undefined!");
@@ -46,13 +46,12 @@ function autenticar(req, res) {
 }
 
 function cadastrar(req, res) {
-    // Crie uma variável que vá recuperar os valores do arquivo cadastro.html
     var nome = req.body.nomeServer;
     var username = req.body.usernameServer;
     var email = req.body.emailServer;
-    var senha = req.body.passwordServer || req.body.senhaServer;
+    var senha = req.body.senhaServer;
 
-    // Faça as validações dos valores
+    
     if (nome == undefined) {
         res.status(400).send("Seu nome está undefined!");
     } else if (email == undefined) {
@@ -84,13 +83,13 @@ function cadastrar(req, res) {
 }
 
 function atualizarUsuario(req, res) {
-    var nome = req.body.name;
+    var nome = req.body.nome;
     var username = req.body.username;
     var url_imagem = req.file ? `/assets/${req.file.filename}` : null;
     var email = req.body.email;
-    var user_id = req.params.user_id;
+    var usuario_id = req.params.usuario_id;
 
-    usuarioModel.update(nome, username, url_imagem, email, user_id)
+    usuarioModel.update(nome, username, url_imagem, email, usuario_id)
         .then(function (result) {
             res.json({ url_imagem: url_imagem });
         })
