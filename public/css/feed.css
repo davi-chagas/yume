@@ -280,6 +280,19 @@ body {
     transition: transform 0.3s;
 }
 
+.sem-img-placeholder {
+    width: 100%;
+    height: 200px; /* mesmo height da imagem */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 700;
+    font-size: 18px;
+    background: #1e1e1e;
+    border-radius: 2px;
+}
+
 .post-images img:hover {
     transform: scale(1.03);
 }
