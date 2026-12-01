@@ -103,7 +103,7 @@
         var usernameUsuario = sessionStorage.USERNAME_USER;
         var emailUsuario = sessionStorage.EMAIL_USER;
         var fotoUsuario = sessionStorage.IMG_USER;
-        var user_id = sessionStorage.ID_USUARIO;
+        var usuario_id = sessionStorage.ID_USUARIO;
         var avatarPadrao = 'assets/imgs/null.jpeg';
 
         function preencher() {
@@ -118,11 +118,11 @@
             var formData = new FormData();
             var fileInput = document.getElementById('input_img');
             if (fileInput.files.length > 0) formData.append('imagem', fileInput.files[0]);
-            formData.append('name', document.getElementById('input_name').value);
+            formData.append('nome', document.getElementById('input_name').value);
             formData.append('username', document.getElementById('input_username').value);
             formData.append('email', document.getElementById('input_email').value);
 
-            fetch(`/usuarios/${user_id}`, {
+            fetch(`/usuarios/${usuario_id}`, {
                 method: 'PUT',
                 body: formData
             })
@@ -140,9 +140,7 @@
                     sessionStorage.EMAIL_USER = newEmail;
 
                     if (resp && (resp.url_imagem || resp.img_url)) {
-                        // add cache-bust so the browser fetches the newest image
                         var url = resp.url_imagem || resp.img_url;
-                        // if url already has query params, append &t=, else ?t=
                         var separator = url.indexOf('?') === -1 ? '?' : '&';
                         sessionStorage.IMG_USER = url + separator + 't=' + new Date().getTime();
                     }

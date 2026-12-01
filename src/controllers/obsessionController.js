@@ -1,7 +1,7 @@
 var obsessionModel = require('../models/obsessionModel')
 
 function listarObsessoes(req, res) {
-    var usuario_id = req.params.user_id || req.params.usuario_id;
+    var usuario_id = req.params.usuario_id;
     obsessionModel.listarObsessoes(usuario_id)
         .then((result) => {
             res.status(200).send(result);
@@ -10,9 +10,9 @@ function listarObsessoes(req, res) {
 }
 
 function atualizarObsessoes(req, res) {
-    var anime_favorito = req.body.favorite_anime || req.body.anime_favorito;
-    var assistindo_agora = req.body.watching_now || req.body.assistindo_agora;
-    var personagem_favorito = req.body.favorite_character || req.body.personagem_favorito;
+    var anime_favorito = req.body.anime_favorito;
+    var assistindo_agora = req.body.assistindo_agora;
+    var personagem_favorito = req.body.personagem_favorito;
 
     var files = req.files || {};
 
@@ -28,7 +28,7 @@ function atualizarObsessoes(req, res) {
         ? `/assets/${files.img_favorite_character[0].filename}`
         : null;
 
-    var usuario_id = req.params.user_id || req.params.usuario_id;
+    var usuario_id = req.params.usuario_id;
 
     obsessionModel.atualizarObsessoes(anime_favorito,
         url_imagem_anime_favorito,
