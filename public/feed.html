@@ -208,25 +208,39 @@
     var divImagens = document.createElement("div");
     divImagens.className = "post-images";
 
-    if ((post.img_url || post.url_imagem) && (post.img_url || post.url_imagem) !== "null" && (post.img_url || post.url_imagem) !== "undefined") {
+    var imagemValida = (post.img_url || post.url_imagem) && (post.img_url || post.url_imagem) !== "null" && (post.img_url || post.url_imagem) !== "undefined";
+
+    if (imagemValida) {
       var imgPost = document.createElement("img");
 
       imgPost.src = post.img_url || post.url_imagem;
       imgPost.alt = "Imagem da publicação";
 
       imgPost.onerror = function () {
-        this.parentElement.style.display = "none";
+        this.style.display = "none";
+        if (!this.parentElement.querySelector('.sem-img-placeholder')) {
+          var ph = document.createElement('div');
+          ph.className = 'sem-img-placeholder';
+          ph.textContent = 'sem imagem';
+          this.parentElement.appendChild(ph);
+        }
       };
 
       imgPost.addEventListener("click", function () {
         var modal = document.getElementById("modalImagem");
         var imagemAmpliada = document.getElementById("imagemAmpliada");
 
-        imagemAmpliada.src = post.img_url;
+        imagemAmpliada.src = post.img_url || post.url_imagem;
         modal.style.display = "flex";
       });
 
       divImagens.appendChild(imgPost);
+    } else {
+      // sem imagem: adicionar placeholder para manter mesmo tamanho
+      var placeholder = document.createElement('div');
+      placeholder.className = 'sem-img-placeholder';
+      placeholder.textContent = 'sem imagem';
+      divImagens.appendChild(placeholder);
     }
 
     var divAcoes = document.createElement("div");
