@@ -2,7 +2,7 @@
 
 O **YUME** é um projeto individual que propõe uma comunidade para fãs de animes e mangás, criada para incentivar o compartilhamento de opiniões, conhecimentos e experiências relacionadas ao universo dos animes.
 
-Mais do que um espaço para discutir obras e personagens, a plataforma busca proporcionar um ambiente em que os usuários possam aprender, compartilhar descobertas e interagir com outros fãs por meio de publicações, quizzes e rankings.
+Mais do que um espaço para discutir obras e personagens, a plataforma busca proporcionar um ambiente em que os usuários possam aprender, compartilhar descobertas e interagir com outros fãs por meio de publicações.
 
 ## Objetivo do projeto
 
@@ -12,10 +12,6 @@ Desenvolver uma plataforma criativa e interativa que conecte pessoas com interes
 
 - **Feed de publicações:** espaço para compartilhar opiniões, experiências e conteúdos relacionados a animes.
 - **Perfis de usuários:** área destinada à identificação e apresentação dos membros da comunidade.
-- **Criação de quizzes:** possibilidade de cadastrar perguntas e alternativas sobre animes, definindo a resposta correta.
-- **Quizzes interativos:** interface para responder perguntas, acompanhar o progresso e conferir o desempenho.
-- **Ranking:** proposta de classificação dos participantes de acordo com seu desempenho nos quizzes.
-- **Interação e descoberta:** incentivo à troca de conhecimentos e à descoberta de novos conteúdos relacionados ao universo dos animes.
 
 ## Tecnologias utilizadas
 
@@ -28,7 +24,7 @@ Desenvolver uma plataforma criativa e interativa que conecte pessoas com interes
 
 A interface do YUME utiliza uma identidade visual própria, com elementos gráficos, cores e componentes padronizados para proporcionar consistência entre as páginas.
 
-O projeto conta com uma navegação lateral e interfaces dedicadas ao feed, aos perfis e aos quizzes, buscando manter uma experiência de uso organizada e intuitiva.
+ O projeto conta com uma navegação lateral e interfaces dedicadas ao feed e aos perfis, buscando manter uma experiência de uso organizada e intuitiva.
 
 ## Autor
 

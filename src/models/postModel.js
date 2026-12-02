@@ -19,7 +19,8 @@ function listarPostagens(usuario_id) {
                 AND lp_user.usuario_id = ${usuario_id}) AS has_like
         FROM postagem AS p
         JOIN usuario AS u ON u.id = p.usuario_id
-        ORDER BY p.criado_em DESC;`;
+        ORDER BY p.criado_em DESC
+        LIMIT 100;`;
 
     return database.executar(instrucaoSql);
 }

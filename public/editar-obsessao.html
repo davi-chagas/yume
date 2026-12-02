@@ -211,15 +211,15 @@
         var img_favorite_character = ipt_img_favorite_character.files[0];
 
         if (img_favorite_anime) {
-            formData.append('url_imagem_anime_favorito', img_favorite_anime);
+            formData.append('img_favorite_anime', img_favorite_anime);
         }
 
         if (img_watching_now) {
-            formData.append('url_imagem_assistindo_agora', img_watching_now);
+            formData.append('img_watching_now', img_watching_now);
         }
 
         if (img_favorite_character) {
-            formData.append('url_imagem_personagem_favorito', img_favorite_character);
+            formData.append('img_favorite_character', img_favorite_character);
         }
 
         fetch(`/obsessoes/${user_id}`, {

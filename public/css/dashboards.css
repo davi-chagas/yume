@@ -197,6 +197,13 @@ body {
     font-weight: 700;
 }
 
+.kpi:nth-child(3) .kpi-titulo,
+.kpi:nth-child(3) strong#bigger_post {
+    font-size: 14px;
+}
+
+.kpi:nth-child(3) .kpi-titulo { font-size: 12px; }
+
 .kpi-descricao {
     color: #54967a;
     font-size: 11px;
